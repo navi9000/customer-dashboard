@@ -8,6 +8,7 @@
   box-shadow:
     0 24px 60px rgb(39 56 78 / 8%),
     0 2px 8px rgb(39 56 78 / 4%);
+  flex: 1;
 }
 .orderPanel :global(.ant-card-body) {
   padding: clamp(20px, 3vw, 34px);
