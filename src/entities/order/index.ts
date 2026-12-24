@@ -12,6 +12,7 @@ export {
   approveItem,
   deleteItem,
   deleteOrder,
+  payOrder,
   requestReplacement,
 } from "./api/order-actions"
 export { formatPrice } from "./utils/format-price"

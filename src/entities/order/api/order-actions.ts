@@ -8,3 +8,4 @@ export const deleteItem = (orderNumber: string, itemId: number) =>
   orderStore.deleteItem(orderNumber, itemId)
 export const deleteOrder = (orderNumber: string) =>
   orderStore.deleteOrder(orderNumber)
+export const payOrder = (orderNumber: string) => orderStore.payOrder(orderNumber)

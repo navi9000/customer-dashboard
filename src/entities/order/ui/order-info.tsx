@@ -1,6 +1,6 @@
 import { Button, Card, Empty, Listy, Tag, Tooltip, Typography } from "antd"
 import { OrderItem } from "@/entities/item"
-import { deleteOrder } from "../api/order-actions"
+import { deleteOrder, payOrder } from "../api/order-actions"
 import type { OrderData } from "../api/order-loader"
 import { useOrderStore } from "../model/order-store"
 import { orderStatusColors, orderStatusLabels } from "../model/status"
@@ -59,6 +59,11 @@ export const OrderInfo = ({ order }: { order: OrderData }) => {
         <Typography.Text className={styles.totalPrice}>
           {formatPrice(localOrder.totalKopecks)}
         </Typography.Text>
+        {localOrder.status === "pending-payment" && (
+          <Button type="primary" onClick={() => payOrder(localOrder.number)}>
+            Оплатить
+          </Button>
+        )}
       </div>
       <Typography.Title className={styles.itemsHeading} level={3}>
         Товары

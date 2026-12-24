@@ -50,6 +50,11 @@ export const orderStore = {
       previews: state.previews.filter((preview) => preview.number !== number),
       deletedOrders: { ...state.deletedOrders, [number]: true },
     }),
+  payOrder: (number: string) => {
+    const order = state.orders[number]
+    if (!order) return
+    update({ ...state, previews: updatePreviewStatus(state.previews, number, "payment-confirmed"), orders: { ...state.orders, [number]: { ...order, status: "payment-confirmed" } } })
+  },
   approveItem: (number: string, itemId: number) =>
     updateItem(number, itemId, (item) =>
       item.status === "matched" ? { ...item, status: "approved" } : item,
