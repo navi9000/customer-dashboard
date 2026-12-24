@@ -1,0 +1,12 @@
+# Project
+
+A customer account prototype where they can see and manage an order list.
+
+## Architecture
+
+Feature-sliced design (FSD)
+
+## Pages
+
+/ Home page
+/orders/:id Order page
