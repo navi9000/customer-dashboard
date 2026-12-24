@@ -1,8 +1,8 @@
-import { Empty, Tabs } from "antd"
+import { Card, Empty, Tabs, Typography } from "antd"
 import { useLoaderData } from "react-router"
 import { OrderPreviewCard, type OrderPreview } from "@/entities/order"
 import type { serverLoader } from "../api/server-loader"
-import "./home-page.css"
+import styles from "./home-page.module.css"
 
 const HomePage = () => {
   const orders = useLoaderData<typeof serverLoader>()
@@ -13,7 +13,7 @@ const HomePage = () => {
     }
 
     return (
-      <div className="orders-list">
+      <div className={styles.ordersList}>
         {filteredOrders.map((order) => (
           <OrderPreviewCard key={order.number} order={order} />
         ))}
@@ -21,29 +21,51 @@ const HomePage = () => {
     )
   }
 
-  const inProgressOrders = orders.filter((order) => order.status !== "delivered")
+  const inProgressOrders = orders.filter(
+    (order) => order.status !== "delivered",
+  )
   const completeOrders = orders.filter((order) => order.status === "delivered")
 
   return (
-    <main className="home-page">
-      <section className="orders-section" aria-labelledby="orders-heading">
-        <h1 className="orders-heading" id="orders-heading">
-          Orders
-        </h1>
-        <Tabs
-          items={[
-            {
-              key: "in-progress",
-              label: "In progress",
-              children: renderOrders(inProgressOrders),
-            },
-            {
-              key: "complete",
-              label: "Complete",
-              children: renderOrders(completeOrders),
-            },
-          ]}
-        />
+    <main className={styles.homePage}>
+      <section
+        className={styles.ordersSection}
+        aria-labelledby="orders-heading"
+      >
+        <Card className={styles.ordersPanel}>
+          <header className={styles.ordersHeader}>
+            <div>
+              <Typography.Text className={styles.ordersEyebrow}>
+                КАБИНЕТ ПОКУПАТЕЛЯ
+              </Typography.Text>
+              <Typography.Title
+                className={styles.ordersHeading}
+                id="orders-heading"
+                level={2}
+              >
+                Заказы
+              </Typography.Title>
+            </div>
+            <Typography.Text className={styles.ordersTotal} type="secondary">
+              Заказов: {orders.length}
+            </Typography.Text>
+          </header>
+          <Tabs
+            className={styles.ordersTabs}
+            items={[
+              {
+                key: "in-progress",
+                label: "В работе",
+                children: renderOrders(inProgressOrders),
+              },
+              {
+                key: "complete",
+                label: "Завершено",
+                children: renderOrders(completeOrders),
+              },
+            ]}
+          />
+        </Card>
       </section>
     </main>
   )

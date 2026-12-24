@@ -15,3 +15,4 @@ Feature-sliced design (FSD)
 
 - Wherever possible, use antd components
 - The visual parts are in the Russian language
+- Use css modules

@@ -1,0 +1,132 @@
+.cardLink {
+  display: block;
+  border-radius: 15px;
+  color: inherit;
+  text-decoration: none;
+}
+
+.card:global(.ant-card) {
+  overflow: hidden;
+  border: 1px solid #e5ebf1;
+  border-radius: 15px;
+  background: #fff;
+  transition:
+    border-color 180ms ease,
+    box-shadow 180ms ease;
+}
+
+.cardLink:hover .card:global(.ant-card),
+.cardLink:focus-visible .card:global(.ant-card) {
+  border-color: #bfd2e8;
+  box-shadow: 0 12px 28px rgb(31 60 93 / 10%);
+}
+
+.cardLink:focus-visible {
+  outline: 2px solid #1677ff;
+  outline-offset: 3px;
+  border-radius: 15px;
+}
+
+.card :global(.ant-card-body) {
+  padding: 15px 19px;
+}
+
+.summary {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+}
+
+.identity {
+  min-width: 0;
+}
+
+.eyebrow:global(.ant-typography) {
+  color: #8291a2;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.number:global(.ant-typography) {
+  margin: 0;
+  color: #1d334d;
+  font-size: 19px;
+  font-weight: 650;
+  letter-spacing: -0.02em;
+}
+
+.meta {
+  flex: 0 0 auto;
+  justify-content: flex-end;
+}
+
+.meta :global(.ant-tag) {
+  margin-inline-end: 0;
+  border-radius: 999px;
+  padding-inline: 10px;
+  font-size: 11px;
+  font-weight: 600;
+}
+
+.meta :global(.ant-typography) {
+  font-size: 12px;
+}
+
+.progress {
+  margin-top: 10px;
+}
+
+.progressLabel {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 4px;
+}
+
+.progressLabel :global(.ant-typography) {
+  font-size: 11px;
+}
+
+.stepCount:global(.ant-typography) {
+  color: #506a87;
+  font-weight: 600;
+}
+
+.steps {
+  width: 235px;
+}
+
+.stepsTitle:global(.ant-typography) {
+  display: block;
+  margin-bottom: 14px;
+  color: #526981;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.steps :global(.ant-steps-item-title) {
+  font-size: 12px;
+}
+
+.steps :global(.ant-steps.ant-steps-vertical > .ant-steps-item) {
+  min-height: 0;
+  padding-bottom: 4px;
+}
+
+@media (max-width: 600px) {
+  .card :global(.ant-card-body) {
+    padding: 16px;
+  }
+
+  .summary {
+    gap: 10px;
+  }
+
+  .meta {
+    justify-content: flex-end;
+  }
+}

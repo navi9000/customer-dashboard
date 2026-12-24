@@ -1,0 +1,148 @@
+.homePage {
+  display: flex;
+  width: 100%;
+  height: 100vh;
+  min-height: 0;
+  justify-content: center;
+  overflow: hidden;
+  padding: clamp(12px, 3vh, 32px) clamp(12px, 3vw, 32px);
+  background:
+    radial-gradient(ellipse at 12% 8%, rgb(206 226 255 / 55%), transparent 34%),
+    radial-gradient(ellipse at 90% 92%, rgb(213 239 228 / 52%), transparent 32%),
+    #f2f5f8;
+  color: #1f2937;
+}
+
+.ordersSection {
+  width: min(100%, 920px);
+  height: 100%;
+  min-height: 0;
+}
+
+.ordersPanel:global(.ant-card) {
+  height: 100%;
+  overflow: hidden;
+  border: 1px solid rgb(221 229 238 / 85%);
+  border-radius: 22px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow:
+    0 24px 60px rgb(39 56 78 / 8%),
+    0 2px 8px rgb(39 56 78 / 4%);
+}
+
+.ordersPanel :global(.ant-card-body) {
+  display: flex;
+  height: 100%;
+  min-height: 0;
+  flex-direction: column;
+  padding: clamp(20px, 3vw, 34px);
+}
+
+.ordersHeader {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 16px;
+  padding-bottom: 18px;
+}
+
+.ordersEyebrow:global(.ant-typography) {
+  display: block;
+  margin-bottom: 7px;
+  color: #6f8196;
+  font-size: 10px;
+  font-weight: 700;
+  letter-spacing: 0.14em;
+}
+
+.ordersHeading:global(.ant-typography) {
+  margin: 0;
+  color: #182b43;
+  font-size: clamp(25px, 4vw, 32px);
+  font-weight: 650;
+  letter-spacing: -0.035em;
+}
+
+.ordersTotal:global(.ant-typography) {
+  padding-bottom: 4px;
+  color: #77879a;
+  font-size: 13px;
+}
+
+.ordersTabs:global(.ant-tabs) {
+  display: flex;
+  min-height: 0;
+  flex: 1 1 auto;
+  flex-direction: column;
+}
+
+.ordersTabs :global(.ant-tabs-nav) {
+  flex: 0 0 auto;
+}
+
+.ordersTabs :global(.ant-tabs-body-holder) {
+  min-height: 0;
+  flex: 1 1 auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+
+.ordersTabs :global(.ant-tabs-body-holder)::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+.ordersTabs :global(.ant-tabs-body-holder)::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.ordersTabs :global(.ant-tabs-body-holder)::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  background-clip: content-box;
+}
+
+.ordersTabs :global(.ant-tabs-body-holder:hover) {
+  scrollbar-color: #aab8c8 transparent;
+}
+
+.ordersTabs :global(.ant-tabs-body-holder:hover)::-webkit-scrollbar-thumb {
+  background-color: #aab8c8;
+}
+
+.ordersTabs :global(.ant-tabs-content),
+.ordersTabs :global(.ant-tabs-tabpane) {
+  min-height: 100%;
+}
+
+.ordersTabs :global(.ant-tabs-tabpane) {
+  padding: 8px 12px 18px;
+}
+
+.ordersList {
+  display: grid;
+  gap: 14px;
+}
+
+@media (max-width: 600px) {
+  .homePage {
+    padding: 10px;
+  }
+
+  .ordersPanel:global(.ant-card) {
+    border-radius: 16px;
+  }
+
+  .ordersPanel :global(.ant-card-body) {
+    padding: 18px 16px;
+  }
+
+  .ordersHeader {
+    align-items: flex-start;
+  }
+}
