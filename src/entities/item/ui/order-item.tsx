@@ -8,6 +8,7 @@ import {
   Typography,
 } from "antd"
 import type { Item } from "../model/schema"
+import type { OrderStatus } from "@/entities/order/model/schema"
 import {
   approveItem,
   deleteItem,
@@ -19,9 +20,11 @@ import styles from "./order-item.module.css"
 export const OrderItem = ({
   item,
   orderNumber,
+  orderStatus: _orderStatus,
 }: {
   item: Item
   orderNumber: string
+  orderStatus?: OrderStatus
 }) => {
   const isPending = item.status === "pending"
   const canManage = item.status === "matched"

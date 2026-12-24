@@ -11,6 +11,7 @@ export { orderLoader } from "./api/order-loader"
 export {
   approveItem,
   deleteItem,
+  deleteOrder,
   requestReplacement,
 } from "./api/order-actions"
 export { formatPrice } from "./utils/format-price"

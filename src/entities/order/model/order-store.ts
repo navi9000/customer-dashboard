@@ -6,9 +6,10 @@ import type { OrderPreview } from "./schema"
 type OrderState = {
   previews: OrderPreview[]
   orders: Record<string, OrderData>
+  deletedOrders: Record<string, true>
 }
 
-const emptyState: OrderState = { previews: [], orders: {} }
+const emptyState: OrderState = { previews: [], orders: {}, deletedOrders: {} }
 let state = emptyState
 const listeners = new Set<() => void>()
 
@@ -25,13 +26,30 @@ export const orderStore = {
     return () => listeners.delete(listener)
   },
   hydratePreviews: (previews: OrderPreview[]) => {
-    const localStatuses = new Map(state.previews.map((preview) => [preview.number, preview.status]))
-    update({ ...state, previews: previews.map((preview) => ({ ...preview, status: localStatuses.get(preview.number) ?? preview.status })) })
+    const localStatuses = new Map(
+      state.previews.map((preview) => [preview.number, preview.status]),
+    )
+    update({
+      ...state,
+      previews: previews
+        .filter((preview) => !state.deletedOrders[preview.number])
+        .map((preview) => ({
+          ...preview,
+          status: localStatuses.get(preview.number) ?? preview.status,
+        })),
+    })
   },
   hydrateOrder: (order: OrderData) => {
+    if (state.deletedOrders[order.number]) return
     if (state.orders[order.number]) return
     update({ ...state, orders: { ...state.orders, [order.number]: order } })
   },
+  deleteOrder: (number: string) =>
+    update({
+      ...state,
+      previews: state.previews.filter((preview) => preview.number !== number),
+      deletedOrders: { ...state.deletedOrders, [number]: true },
+    }),
   approveItem: (number: string, itemId: number) =>
     updateItem(number, itemId, (item) =>
       item.status === "matched" ? { ...item, status: "approved" } : item,
@@ -73,19 +91,33 @@ const updateItem = (
   const items = order.items.map((item) =>
     item.id === itemId ? transform(item) : item,
   )
-  const nextStatus = items.length > 0 && items.every((item) => item.status === "approved") ? "pending-payment" : order.status
+  const nextStatus =
+    items.length > 0 && items.every((item) => item.status === "approved")
+      ? "pending-payment"
+      : order.status
   update({
     ...state,
     previews: updatePreviewStatus(state.previews, number, nextStatus),
     orders: {
       ...state.orders,
-      [number]: { ...order, items, totalKopecks: sumTotals(items), status: nextStatus },
+      [number]: {
+        ...order,
+        items,
+        totalKopecks: sumTotals(items),
+        status: nextStatus,
+      },
     },
   })
 }
 
-const updatePreviewStatus = (previews: OrderPreview[], number: string, status: OrderPreview["status"]) =>
-  previews.map((preview) => preview.number === number ? { ...preview, status } : preview)
+const updatePreviewStatus = (
+  previews: OrderPreview[],
+  number: string,
+  status: OrderPreview["status"],
+) =>
+  previews.map((preview) =>
+    preview.number === number ? { ...preview, status } : preview,
+  )
 
 export const useOrderStore = () =>
   useSyncExternalStore(

@@ -1,22 +1,48 @@
-import { Card, Listy, Tag, Tooltip, Typography } from "antd"
+import { Button, Card, Empty, Listy, Tag, Tooltip, Typography } from "antd"
 import { OrderItem } from "@/entities/item"
+import { deleteOrder } from "../api/order-actions"
 import type { OrderData } from "../api/order-loader"
 import { useOrderStore } from "../model/order-store"
 import { orderStatusColors, orderStatusLabels } from "../model/status"
 import { formatPrice } from "../utils/format-price"
 import styles from "./order-info.module.css"
 
+const TrashIcon = () => (
+  <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+    <path d="M5 7h14M10 11v6M14 11v6M9 7l1-2h4l1 2m-9 0 .8 12h8.4L16 7" />
+  </svg>
+)
+
 export const OrderInfo = ({ order }: { order: OrderData }) => {
-  const localOrder = useOrderStore().orders[order.number] ?? order
+  const store = useOrderStore()
+  if (store.deletedOrders[order.number])
+    return <Empty description="Заказ удалён" />
+  const localOrder = store.orders[order.number] ?? order
+  const canDelete = localOrder.status !== "delivered"
   const isPreliminary = ["picking", "pending-approval"].includes(
     localOrder.status,
   )
   return (
     <Card className={styles.orderPanel}>
       <div className={styles.header}>
-        <Typography.Title className={styles.heading} level={1}>
-          Заказ №{localOrder.number}
-        </Typography.Title>
+        <div className={styles.titleRow}>
+          <Typography.Title className={styles.heading} level={1}>
+            Заказ №{localOrder.number}
+          </Typography.Title>
+          {canDelete && (
+            <Tooltip title="Удалить заказ">
+              <Button
+                className={styles.deleteButton}
+                type="text"
+                danger
+                aria-label="Удалить заказ"
+                onClick={() => deleteOrder(localOrder.number)}
+              >
+                <TrashIcon />
+              </Button>
+            </Tooltip>
+          )}
+        </div>
         <Tag color={orderStatusColors[localOrder.status]} variant="filled">
           {orderStatusLabels[localOrder.status]}
         </Tag>
@@ -43,7 +69,11 @@ export const OrderInfo = ({ order }: { order: OrderData }) => {
           items={localOrder.items}
           rowKey="id"
           itemRender={(item) => (
-            <OrderItem item={item} orderNumber={localOrder.number} />
+            <OrderItem
+              item={item}
+              orderNumber={localOrder.number}
+              orderStatus={localOrder.status}
+            />
           )}
         />
       </div>
