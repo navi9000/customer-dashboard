@@ -4,6 +4,11 @@ import type { OrderStatus } from "../model/schema"
 import orderList from "../data/order-list.json"
 import { orderStore } from "../model/order-store"
 
+const orderData = import.meta.glob("../data/order-no-*.json", {
+  eager: true,
+  import: "default",
+}) as Record<string, Item[] | { number: string; totalKopecks: number; items: Item[] }>
+
 export type OrderData = {
   number: string
   status: OrderStatus
@@ -18,13 +23,14 @@ const loadOrder = async (
   if (!number) return { order: null, error: "Номер заказа не указан" }
   await new Promise((resolve) => window.setTimeout(resolve, 700))
   try {
-    const module = await import(`@/entities/order/data/order-no-${number}.json`)
+    const data = orderData[`../data/order-no-${number}.json`]
+    if (!data) throw new Error("Order data not found")
     const status = orderList.orders.find(
       (order) => order.number === number,
     )?.status
     if (!status)
       return { order: null, error: `Данные заказа №${number} не найдены` }
-    const order = { ...module.default, status } as OrderData
+    const order = { ...data, status } as OrderData
     orderStore.hydrateOrder(order)
     return { order, error: null }
   } catch {
