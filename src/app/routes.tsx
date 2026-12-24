@@ -3,17 +3,19 @@ import { createBrowserRouter } from "react-router"
 import { RouterProvider } from "react-router/dom"
 import { HomePage } from "@/pages/home"
 import { OrderPage } from "@/pages/order"
-import { serverLoader } from "@/pages/home/api/server-loader"
+import { orderLoader } from "@/entities/order"
+import { homeLoader } from "@/pages/home"
 
 const router = createBrowserRouter([
   {
     path: "/",
     element: <HomePage />,
-    loader: serverLoader,
+    loader: homeLoader,
   },
   {
     path: "/orders/:id",
     element: <OrderPage />,
+    loader: orderLoader,
   },
   {
     path: "*",

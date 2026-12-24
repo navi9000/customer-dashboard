@@ -1,0 +1,44 @@
+.itemContent {
+  display: flex;
+  width: 100%;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: 24px;
+}
+.request {
+  display: flex;
+  min-width: 0;
+  flex-direction: column;
+  gap: 8px;
+}
+.suggestion:global(.ant-collapse) {
+  min-width: 300px;
+  border: 1px solid #b9d5f4;
+  border-radius: 12px;
+  background: #eef6ff;
+}
+.suggestion :global(.ant-collapse-header) {
+  color: #145da0;
+  font-weight: 650;
+}
+.suggestion :global(.ant-collapse-content) {
+  border-top: 1px solid #d4e5f7;
+  background: #fff;
+}
+.suggestion :global(.ant-descriptions-item-label) {
+  color: #6b7f95;
+}
+.suggestion :global(.ant-descriptions-item-content) {
+  color: #1d334d;
+  font-weight: 600;
+}
+@media (max-width: 600px) {
+  .itemContent {
+    flex-direction: column;
+    gap: 12px;
+  }
+  .suggestion:global(.ant-collapse) {
+    width: 100%;
+    min-width: 0;
+  }
+}

@@ -1,0 +1,61 @@
+.orderPanel:global(.ant-card) {
+  width: min(100%, 920px);
+  overflow: hidden;
+  border: 1px solid rgb(221 229 238 / 85%);
+  border-radius: 22px;
+  background: rgb(255 255 255 / 94%);
+  box-shadow:
+    0 24px 60px rgb(39 56 78 / 8%),
+    0 2px 8px rgb(39 56 78 / 4%);
+}
+.orderPanel :global(.ant-card-body) {
+  padding: clamp(20px, 3vw, 34px);
+}
+.heading:global(.ant-typography) {
+  margin: 0 0 6px;
+  color: #182b43;
+  font-size: clamp(25px, 4vw, 32px);
+  letter-spacing: -0.035em;
+}
+.itemsHeading:global(.ant-typography) {
+  margin: 28px 0 0;
+  color: #1d334d;
+}
+.itemsScroll {
+  max-height: calc(100vh - 260px);
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  scrollbar-gutter: stable;
+  scrollbar-width: thin;
+  scrollbar-color: transparent transparent;
+}
+.itemsScroll:hover {
+  scrollbar-color: #aab8c8 transparent;
+}
+.itemsScroll::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+.itemsScroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+.itemsScroll::-webkit-scrollbar-thumb {
+  border: 2px solid transparent;
+  border-radius: 8px;
+  background: transparent;
+  background-clip: content-box;
+}
+.itemsScroll:hover::-webkit-scrollbar-thumb {
+  background-color: #aab8c8;
+}
+.itemsList {
+  margin-top: 0;
+}
+@media (max-width: 600px) {
+  .orderPanel:global(.ant-card) {
+    border-radius: 16px;
+  }
+  .orderPanel :global(.ant-card-body) {
+    padding: 18px 16px;
+  }
+}
