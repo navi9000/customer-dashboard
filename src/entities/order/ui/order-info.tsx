@@ -1,5 +1,7 @@
 import { Button, Card, Empty, Listy, Tag, Tooltip, Typography } from "antd"
+import { useCustomerStore } from "@/entities/customer"
 import { OrderItem } from "@/entities/item"
+import { downloadInvoice } from "@/entities/invoice"
 import { deleteOrder, payOrder } from "../api/order-actions"
 import type { OrderData } from "../api/order-loader"
 import { useOrderStore } from "../model/order-store"
@@ -15,6 +17,7 @@ const TrashIcon = () => (
 
 export const OrderInfo = ({ order }: { order: OrderData }) => {
   const store = useOrderStore()
+  const customerStore = useCustomerStore()
   if (store.deletedOrders[order.number])
     return <Empty description="Заказ удалён" />
   const localOrder = store.orders[order.number] ?? order
@@ -65,7 +68,14 @@ export const OrderInfo = ({ order }: { order: OrderData }) => {
           {formatPrice(localOrder.totalKopecks)}
         </Typography.Text>
         {canDownloadInvoice && (
-          <Button className={styles.invoiceButton}>
+          <Button
+            className={styles.invoiceButton}
+            disabled={!customerStore.customer}
+            onClick={() => {
+              if (customerStore.customer)
+                downloadInvoice(localOrder, customerStore.customer)
+            }}
+          >
             Скачать счёт (PDF)
           </Button>
         )}
