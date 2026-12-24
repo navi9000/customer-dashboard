@@ -4,7 +4,11 @@ import { formatPrice } from "@/entities/order/utils/format-price"
 type SupplierItem = MatchedItem | ApprovedItem
 
 export const getItemDetails = (item: SupplierItem) => [
-  { key: "supplier", label: "Поставщик", children: item.supplierName },
+  {
+    key: "supplier",
+    label: "Наименование от поставщика",
+    children: item.supplierName,
+  },
   { key: "sku", label: "Артикул", children: item.supplierSku },
   {
     key: "price",
@@ -13,10 +17,10 @@ export const getItemDetails = (item: SupplierItem) => [
   },
   {
     key: "total",
-    label: "Сумма позиции",
+    label: "Сумма по позиции",
     children: formatPrice(item.lineTotalKopecks),
   },
   ...(item.status === "matched"
-    ? [{ key: "shipping", label: "Доставка", children: item.shippingEta }]
+    ? [{ key: "shipping", label: "Срок доставки", children: item.shippingEta }]
     : []),
 ]

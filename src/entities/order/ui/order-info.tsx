@@ -1,4 +1,4 @@
-import { Card, List, Typography } from "antd"
+import { Card, Listy, Typography } from "antd"
 import { OrderItem } from "@/entities/item"
 import type { OrderData } from "../api/order-loader"
 import { formatPrice } from "../utils/format-price"
@@ -16,10 +16,11 @@ export const OrderInfo = ({ order }: { order: OrderData }) => (
       Товары
     </Typography.Title>
     <div className={styles.itemsScroll}>
-      <List
+      <Listy
         className={styles.itemsList}
-        dataSource={order.items}
-        renderItem={(item) => <OrderItem item={item} />}
+        items={order.items}
+        rowKey="id"
+        itemRender={(item) => <OrderItem item={item} />}
       />
     </div>
   </Card>

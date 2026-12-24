@@ -1,4 +1,4 @@
-import { Collapse, Descriptions, List, Typography } from "antd"
+import { Collapse, Descriptions, Typography } from "antd"
 import type { Item } from "../model/schema"
 import { getItemDetails } from "../utils/get-item-details"
 import styles from "./order-item.module.css"
@@ -6,7 +6,7 @@ import styles from "./order-item.module.css"
 export const OrderItem = ({ item }: { item: Item }) => {
   const isPending = item.status === "pending"
   return (
-    <List.Item>
+    <div className={styles.itemRow}>
       <div className={styles.itemContent}>
         <div className={styles.request}>
           <Typography.Text strong>{item.clientName}</Typography.Text>
@@ -31,6 +31,6 @@ export const OrderItem = ({ item }: { item: Item }) => {
           />
         )}
       </div>
-    </List.Item>
+    </div>
   )
 }

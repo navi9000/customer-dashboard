@@ -1,7 +1,15 @@
+.itemRow {
+  padding: 10px 12px;
+  border-radius: 12px;
+  transition: background-color 160ms ease;
+}
+.itemRow:hover {
+  background: #f4f8fc;
+}
 .itemContent {
   display: flex;
   width: 100%;
-  align-items: flex-start;
+  align-items: center;
   justify-content: space-between;
   gap: 24px;
 }
@@ -12,7 +20,10 @@
   gap: 8px;
 }
 .suggestion:global(.ant-collapse) {
-  min-width: 300px;
+  width: 50%;
+  min-width: 0;
+  flex: 0 0 50%;
+  overflow: hidden;
   border: 1px solid #b9d5f4;
   border-radius: 12px;
   background: #eef6ff;
@@ -20,10 +31,17 @@
 .suggestion :global(.ant-collapse-header) {
   color: #145da0;
   font-weight: 650;
+  transition: background-color 160ms ease;
+}
+.suggestion :global(.ant-collapse-header:hover) {
+  background: #e8f3ff;
 }
 .suggestion :global(.ant-collapse-content) {
   border-top: 1px solid #d4e5f7;
   background: #fff;
+}
+.suggestion :global(.ant-collapse-content-box) {
+  border-radius: 0 0 10px 10px;
 }
 .suggestion :global(.ant-descriptions-item-label) {
   color: #6b7f95;
@@ -40,5 +58,6 @@
   .suggestion:global(.ant-collapse) {
     width: 100%;
     min-width: 0;
+    flex-basis: 100%;
   }
 }
