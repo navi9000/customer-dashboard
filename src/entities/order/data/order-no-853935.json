@@ -1,0 +1,126 @@
+{
+  "number": "853935",
+  "totalKopecks": 0,
+  "items": [
+    {
+      "id": 1,
+      "clientName": "Товар 1",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853935-001",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    },
+    {
+      "id": 2,
+      "clientName": "Товар 2",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853935-002",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    },
+    {
+      "id": 3,
+      "clientName": "Товар 3",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853935-003",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    },
+    {
+      "id": 4,
+      "clientName": "Товар 4",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853935-004",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    },
+    {
+      "id": 5,
+      "clientName": "Товар 5",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853935-005",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    },
+    {
+      "id": 6,
+      "clientName": "Товар 6",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853935-006",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    },
+    {
+      "id": 7,
+      "clientName": "Товар 7",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853935-007",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    },
+    {
+      "id": 8,
+      "clientName": "Товар 8",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853935-008",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    },
+    {
+      "id": 9,
+      "clientName": "Товар 9",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853935-009",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    },
+    {
+      "id": 10,
+      "clientName": "Товар 10",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853935-010",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    }
+  ]
+}

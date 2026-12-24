@@ -23,4 +23,13 @@ export interface MatchedItem extends ItemBase {
   shippingEta: string
 }
 
-export type Item = PendingItem | MatchedItem
+export interface ApprovedItem extends ItemBase {
+  status: "approved"
+  supplierName: string
+  supplierSku: string
+  unitPriceKopecks: number
+  lineTotalKopecks: number
+  shippingEta: string
+}
+
+export type Item = PendingItem | MatchedItem | ApprovedItem

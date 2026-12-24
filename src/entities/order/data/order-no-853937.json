@@ -1,0 +1,30 @@
+{
+  "number": "853937",
+  "totalKopecks": 0,
+  "items": [
+    {
+      "id": 1,
+      "clientName": "Товар 1",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853937-001",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    },
+    {
+      "id": 2,
+      "clientName": "Товар 2",
+      "quantity": 1,
+      "unit": "шт.",
+      "status": "approved",
+      "supplierName": "Поставщик",
+      "supplierSku": "DEMO-853937-002",
+      "unitPriceKopecks": 10000,
+      "lineTotalKopecks": 10000,
+      "shippingEta": "2–3 рабочих дня"
+    }
+  ]
+}

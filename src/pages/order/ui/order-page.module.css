@@ -1,0 +1,9 @@
+.orderPage {
+  min-height: 100%;
+  padding: 32px;
+  background: #f5f7fb;
+}
+
+.backButton {
+  margin-bottom: 24px;
+}
