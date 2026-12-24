@@ -7,3 +7,11 @@ export const orderStatusLabels: Record<OrderStatus, string> = {
   "payment-confirmed": "Оплата подтверждена",
   delivered: "Доставлено",
 }
+
+export const orderStatusColors: Record<OrderStatus, "processing" | "red" | "success"> = {
+  picking: "processing",
+  "pending-approval": "red",
+  "pending-payment": "red",
+  "payment-confirmed": "processing",
+  delivered: "success",
+}

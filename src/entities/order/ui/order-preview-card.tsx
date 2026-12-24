@@ -1,21 +1,13 @@
 import { Card, Popover, Space, Steps, Tag, Typography } from "antd"
 import { Link } from "react-router"
 import type { OrderPreview } from "../model/schema"
-import { orderStatusLabels } from "../model/status"
+import { orderStatusColors, orderStatusLabels } from "../model/status"
 import { orderStatusList } from "../utils/order-list"
 import styles from "./order-preview-card.module.css"
 
 interface OrderPreviewCardProps {
   order: OrderPreview
 }
-
-const orderStatusColors = {
-  picking: "processing",
-  "pending-approval": "red",
-  "pending-payment": "red",
-  "payment-confirmed": "processing",
-  delivered: "success",
-} as const
 
 const OrderPreviewCard = ({ order }: OrderPreviewCardProps) => {
   const statuses = orderStatusList()

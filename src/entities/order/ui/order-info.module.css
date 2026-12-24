@@ -18,9 +18,44 @@
   font-size: clamp(25px, 4vw, 32px);
   letter-spacing: -0.035em;
 }
+.header { display:flex; align-items:center; justify-content:space-between; gap:16px; }
+.header :global(.ant-tag) { margin-inline-end:0; border-radius:999px; padding-inline:10px; font-size:11px; font-weight:600; }
 .itemsHeading:global(.ant-typography) {
   margin: 28px 0 0;
   color: #1d334d;
+}
+.pricelabel {
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
+}
+.total {
+  display: flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 8px;
+}
+.infoIcon {
+  display: inline-flex;
+  width: 18px;
+  height: 18px;
+  align-items: center;
+  justify-content: center;
+  border: 1px solid #91a6bb;
+  border-radius: 50%;
+  color: #5b7188;
+  font-size: 12px;
+  font-weight: 700;
+  cursor: help;
+}
+.totalPrice:global(.ant-typography) {
+  display: inline-block;
+  color: #182b43;
+  font-size: 24px;
+  font-weight: 700;
+  line-height: 1;
+  text-box-trim: trim-both;
+  text-box-edge: cap alphabetic;
 }
 .itemsScroll {
   max-height: calc(100vh - 260px);
