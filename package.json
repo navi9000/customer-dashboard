@@ -6,7 +6,7 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc -b && vite build",
-    "build:github": "tsc -b && vite build --mode github-pages",
+    "build:github": "tsc -b && vite build --mode github-pages && node scripts/create-github-pages-fallback.mjs",
     "lint": "eslint .",
     "preview": "vite preview"
   },
