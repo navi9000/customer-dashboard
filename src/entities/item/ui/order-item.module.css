@@ -6,6 +6,12 @@
 .itemRow:hover {
   background: #f4f8fc;
 }
+.approved {
+  background: #f6fbf8;
+}
+.approved:hover {
+  background: #edf8f1;
+}
 .itemContent {
   display: flex;
   width: 100%;

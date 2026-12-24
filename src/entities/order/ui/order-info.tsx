@@ -1,25 +1,28 @@
 import { Card, Listy, Tag, Tooltip, Typography } from "antd"
 import { OrderItem } from "@/entities/item"
 import type { OrderData } from "../api/order-loader"
+import { useOrderStore } from "../model/order-store"
 import { orderStatusColors, orderStatusLabels } from "../model/status"
 import { formatPrice } from "../utils/format-price"
 import styles from "./order-info.module.css"
 
 export const OrderInfo = ({ order }: { order: OrderData }) => {
-  const isPreliminary =
-    order.status === "picking" || order.status === "pending-approval"
+  const localOrder = useOrderStore().orders[order.number] ?? order
+  const isPreliminary = ["picking", "pending-approval"].includes(
+    localOrder.status,
+  )
   return (
     <Card className={styles.orderPanel}>
       <div className={styles.header}>
         <Typography.Title className={styles.heading} level={1}>
-          Заказ №{order.number}
+          Заказ №{localOrder.number}
         </Typography.Title>
-        <Tag color={orderStatusColors[order.status]} variant="filled">
-          {orderStatusLabels[order.status]}
+        <Tag color={orderStatusColors[localOrder.status]} variant="filled">
+          {orderStatusLabels[localOrder.status]}
         </Tag>
       </div>
       <div className={styles.total}>
-        <Typography.Text type="secondary" className={styles.pricelabel}>
+        <Typography.Text type="secondary">
           {isPreliminary ? "Предварительная сумма заказа" : "Сумма заказа"}
         </Typography.Text>
         {isPreliminary && (
@@ -28,7 +31,7 @@ export const OrderInfo = ({ order }: { order: OrderData }) => {
           </Tooltip>
         )}
         <Typography.Text className={styles.totalPrice}>
-          {formatPrice(order.totalKopecks)}
+          {formatPrice(localOrder.totalKopecks)}
         </Typography.Text>
       </div>
       <Typography.Title className={styles.itemsHeading} level={3}>
@@ -37,9 +40,11 @@ export const OrderInfo = ({ order }: { order: OrderData }) => {
       <div className={styles.itemsScroll}>
         <Listy
           className={styles.itemsList}
-          items={order.items}
+          items={localOrder.items}
           rowKey="id"
-          itemRender={(item) => <OrderItem item={item} orderStatus={order.status} />}
+          itemRender={(item) => (
+            <OrderItem item={item} orderNumber={localOrder.number} />
+          )}
         />
       </div>
     </Card>

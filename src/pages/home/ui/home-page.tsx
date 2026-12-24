@@ -1,11 +1,17 @@
 import { Card, Empty, Tabs, Typography } from "antd"
 import { useLoaderData } from "react-router"
-import { OrderPreviewCard, type OrderPreview } from "@/entities/order"
+import {
+  OrderPreviewCard,
+  type OrderPreview,
+  useOrderStore,
+} from "@/entities/order"
 import type { homeLoader } from "../api/home-loader"
 import styles from "./home-page.module.css"
 
 const HomePage = () => {
-  const orders = useLoaderData<typeof homeLoader>()
+  const serverOrders = useLoaderData<typeof homeLoader>()
+  const localOrders = useOrderStore().previews
+  const orders = localOrders.length > 0 ? localOrders : serverOrders
 
   const renderOrders = (filteredOrders: OrderPreview[]) => {
     if (filteredOrders.length === 0) {

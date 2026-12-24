@@ -3,26 +3,66 @@ import {
   Collapse,
   Descriptions,
   Space,
+  Tag,
   Tooltip,
   Typography,
 } from "antd"
 import type { Item } from "../model/schema"
-import type { OrderStatus } from "@/entities/order/model/schema"
+import {
+  approveItem,
+  deleteItem,
+  requestReplacement,
+} from "@/entities/order/api/order-actions"
 import { getItemDetails } from "../utils/get-item-details"
 import styles from "./order-item.module.css"
 
 export const OrderItem = ({
   item,
-  orderStatus,
+  orderNumber,
 }: {
   item: Item
-  orderStatus: OrderStatus
+  orderNumber: string
 }) => {
   const isPending = item.status === "pending"
-  const canManage =
-    orderStatus === "picking" || orderStatus === "pending-approval"
+  const canManage = item.status === "matched"
+  const actions = canManage ? (
+    <Space size={2} onClick={(event) => event.stopPropagation()}>
+      <Tooltip title="Одобрить">
+        <Button
+          type="text"
+          size="small"
+          onClick={() => approveItem(orderNumber, item.id)}
+        >
+          ✓
+        </Button>
+      </Tooltip>
+      <Tooltip title="Запросить замену">
+        <Button
+          type="text"
+          size="small"
+          onClick={() => requestReplacement(orderNumber, item.id)}
+        >
+          ↻
+        </Button>
+      </Tooltip>
+      <Tooltip title="Удалить">
+        <Button
+          type="text"
+          size="small"
+          danger
+          onClick={() => deleteItem(orderNumber, item.id)}
+        >
+          ×
+        </Button>
+      </Tooltip>
+    </Space>
+  ) : item.status === "approved" ? (
+    <Tag color="success">Одобрено</Tag>
+  ) : null
   return (
-    <div className={styles.itemRow}>
+    <div
+      className={`${styles.itemRow} ${item.status === "approved" ? styles.approved : ""}`}
+    >
       <div className={styles.itemContent}>
         <div className={styles.request}>
           <Typography.Text strong>{item.clientName}</Typography.Text>
@@ -45,34 +85,7 @@ export const OrderItem = ({
                     Предложение поставщика
                   </span>
                 ),
-                extra: canManage && (
-                  <Space size={2} onClick={(event) => event.stopPropagation()}>
-                    <Tooltip title="Одобрить">
-                      <Button type="text" size="small" aria-label="Одобрить">
-                        ✓
-                      </Button>
-                    </Tooltip>
-                    <Tooltip title="Запросить замену">
-                      <Button
-                        type="text"
-                        size="small"
-                        aria-label="Запросить замену"
-                      >
-                        ↻
-                      </Button>
-                    </Tooltip>
-                    <Tooltip title="Удалить">
-                      <Button
-                        type="text"
-                        size="small"
-                        danger
-                        aria-label="Удалить"
-                      >
-                        ×
-                      </Button>
-                    </Tooltip>
-                  </Space>
-                ),
+                extra: actions,
                 children: (
                   <Descriptions column={1} items={getItemDetails(item)} />
                 ),
