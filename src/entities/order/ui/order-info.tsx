@@ -39,7 +39,7 @@ export const OrderInfo = ({ order }: { order: OrderData }) => {
           className={styles.itemsList}
           items={order.items}
           rowKey="id"
-          itemRender={(item) => <OrderItem item={item} />}
+          itemRender={(item) => <OrderItem item={item} orderStatus={order.status} />}
         />
       </div>
     </Card>

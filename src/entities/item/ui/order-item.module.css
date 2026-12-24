@@ -29,9 +29,53 @@
   background: #eef6ff;
 }
 .suggestion :global(.ant-collapse-header) {
+  display: flex;
+  align-items: center !important;
   color: #145da0;
   font-weight: 650;
+  line-height: normal;
   transition: background-color 160ms ease;
+}
+.suggestion :global(.ant-collapse-header-text) {
+  display: flex;
+  align-items: center;
+  min-height: 28px;
+  line-height: 1;
+}
+.suggestionLabel {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  line-height: 1;
+}
+.suggestion :global(.ant-collapse-expand-icon) {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  line-height: 1;
+  align-self: center;
+}
+.suggestion :global(.ant-collapse-title) {
+  display: inline-flex;
+  height: 28px;
+  align-items: center;
+  line-height: 1;
+  align-self: center;
+}
+.suggestion :global(.ant-collapse-extra) {
+  display: flex;
+  align-items: center;
+}
+.suggestion :global(.ant-collapse-extra .ant-btn) {
+  width: 28px;
+  height: 28px;
+  padding: 0;
+  color: #145da0;
+  font-size: 16px;
+  line-height: 1;
+}
+.suggestion :global(.ant-collapse-extra .ant-btn:hover) {
+  background: #dceeff;
 }
 .suggestion :global(.ant-collapse-header:hover) {
   background: #e8f3ff;
