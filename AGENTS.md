@@ -10,3 +10,8 @@ Feature-sliced design (FSD)
 
 / Home page
 /orders/:id Order page
+
+## Guidelines
+
+- Wherever possible, use antd components
+- The visual parts are in the Russian language

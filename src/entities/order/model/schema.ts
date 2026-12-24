@@ -15,3 +15,19 @@ export interface RawOrder {
   invoice: Invoice
   items: Item[]
 }
+
+export const orderStatusMap = {
+  1: "picking",
+  2: "pending-approval",
+  3: "pending-payment",
+  4: "payment-confirmed",
+  5: "delivered",
+} as const
+
+export type OrderStatus = (typeof orderStatusMap)[keyof typeof orderStatusMap]
+
+export interface OrderPreview {
+  number: string
+  status: OrderStatus
+  totalItems: number
+}

@@ -1,15 +1,18 @@
 import type { FC } from "react"
 import { createBrowserRouter } from "react-router"
 import { RouterProvider } from "react-router/dom"
+import { HomePage } from "@/pages/home"
+import { serverLoader } from "@/pages/home/api/server-loader"
 
 const router = createBrowserRouter([
   {
     path: "/",
-    element: <div>Main Page</div>,
+    element: <HomePage />,
+    loader: serverLoader,
   },
   {
-    path: "/order/:id",
-    element: <div>Order</div>,
+    path: "/orders/:id",
+    element: <div />,
   },
   {
     path: "*",
