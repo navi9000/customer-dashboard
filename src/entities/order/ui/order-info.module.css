@@ -109,6 +109,9 @@
   text-box-trim: trim-both;
   text-box-edge: cap alphabetic;
 }
+.invoiceButton:global(.ant-btn) {
+  white-space: nowrap;
+}
 .itemsScroll {
   max-height: calc(100vh - 260px);
   overflow-y: auto;

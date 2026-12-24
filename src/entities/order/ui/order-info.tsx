@@ -22,6 +22,11 @@ export const OrderInfo = ({ order }: { order: OrderData }) => {
   const isPreliminary = ["picking", "pending-approval"].includes(
     localOrder.status,
   )
+  const canDownloadInvoice = [
+    "pending-payment",
+    "payment-confirmed",
+    "delivered",
+  ].includes(localOrder.status)
   return (
     <Card className={styles.orderPanel}>
       <div className={styles.header}>
@@ -59,6 +64,11 @@ export const OrderInfo = ({ order }: { order: OrderData }) => {
         <Typography.Text className={styles.totalPrice}>
           {formatPrice(localOrder.totalKopecks)}
         </Typography.Text>
+        {canDownloadInvoice && (
+          <Button className={styles.invoiceButton}>
+            Скачать счёт (PDF)
+          </Button>
+        )}
         {localOrder.status === "pending-payment" && (
           <Button type="primary" onClick={() => payOrder(localOrder.number)}>
             Оплатить
