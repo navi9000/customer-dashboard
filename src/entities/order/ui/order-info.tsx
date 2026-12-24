@@ -52,7 +52,7 @@ export const OrderInfo = ({ order }: { order: OrderData }) => {
           {isPreliminary ? "Предварительная сумма заказа" : "Сумма заказа"}
         </Typography.Text>
         {isPreliminary && (
-          <Tooltip title="Цена может измениться, пока все товары не будут сопоставлены и утверждены.">
+          <Tooltip title="Цена может измениться, пока все товары не будут подобраны и утверждены.">
             <span className={styles.infoIcon}>?</span>
           </Tooltip>
         )}

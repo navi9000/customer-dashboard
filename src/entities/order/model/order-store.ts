@@ -35,7 +35,7 @@ export const orderStore = {
         .filter((preview) => !state.deletedOrders[preview.number])
         .map((preview) => ({
           ...preview,
-          status: localStatuses.get(preview.number) ?? preview.status,
+          status: state.orders[preview.number]?.status ?? localStatuses.get(preview.number) ?? preview.status,
         })),
     })
   },
@@ -53,7 +53,18 @@ export const orderStore = {
   payOrder: (number: string) => {
     const order = state.orders[number]
     if (!order) return
-    update({ ...state, previews: updatePreviewStatus(state.previews, number, "payment-confirmed"), orders: { ...state.orders, [number]: { ...order, status: "payment-confirmed" } } })
+    update({
+      ...state,
+      previews: updatePreviewStatus(
+        state.previews,
+        number,
+        "payment-confirmed",
+      ),
+      orders: {
+        ...state.orders,
+        [number]: { ...order, status: "payment-confirmed" },
+      },
+    })
   },
   approveItem: (number: string, itemId: number) =>
     updateItem(number, itemId, (item) =>
@@ -97,9 +108,12 @@ const updateItem = (
     item.id === itemId ? transform(item) : item,
   )
   const nextStatus =
-    items.length > 0 && items.every((item) => item.status === "approved")
-      ? "pending-payment"
-      : order.status
+    order.status === "pending-approval" &&
+    items.some((item) => item.status === "pending")
+      ? "picking"
+      : items.length > 0 && items.every((item) => item.status === "approved")
+        ? "pending-payment"
+        : order.status
   update({
     ...state,
     previews: updatePreviewStatus(state.previews, number, nextStatus),
